@@ -5,8 +5,9 @@
 - No source change: the same tree as `v5.1.0-cpu.3`, built by csopencvcpu on third_party_base_libs 0.1.1 (a release
   of the distribution needs a new fork tag).
 
-## v5.1.0-cpu.3 (and v5.1.0-cuda.1, to tag once csopencvcuda has built it)
+## v5.1.0-cpu.3 and v5.1.0-cuda.1
 
+- `v5.1.0-cuda.1`: built and released by csopencvcuda `v5.1.0-cuda.1` on third_party_base_libs 0.1.1.
 - ASM: assemble with the build's C compiler (root `CMakeLists.txt`). With CMake < 4, `check_language(ASM)` picked
   GCC's `cc` in a clang build, which failed on the clang-only `-Wcast-function-type-strict` on the MLAS kernels.
 
