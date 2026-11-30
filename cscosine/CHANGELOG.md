@@ -1,5 +1,10 @@
 # Changelog of the cscosine fork of OpenCV
 
+## v5.1.0-cpu.5 and v5.1.0-cuda.2
+
+- No source change: the same trees as `v5.1.0-cpu.4` and `v5.1.0-cuda.1`, built by csopencvcpu and csopencvcuda on
+  csCMake 1.2.0 and third_party_base_libs 0.1.2 (a release of the distribution needs a new fork tag).
+
 ## v5.1.0-cpu.4
 
 - No source change: the same tree as `v5.1.0-cpu.3`, built by csopencvcpu on third_party_base_libs 0.1.1 (a release
