@@ -1,5 +1,17 @@
 # Changelog of the cscosine fork of OpenCV
 
+## v5.1.0-cuda.4
+
+- CUDA setup: csCMake's `src` layout (`<workspace>/src/opencv`, csCMake and opencv_contrib beside it), for csopencvcuda
+  on csorchestrator 1.0.
+- CUDA's folder is said on Linux too (`/usr/local/cuda-13.3`): another `nvcc` in the `PATH` is not taken.
+- OpenCV's own `FindCUDA` is used with every CMake (`OPENCV_CUDA_FORCE_BUILTIN_CMAKE_MODULE`): the one of CMake 3.x
+  forgets `CUDA_CUDA_LIBRARY`, and a machine without an NVIDIA driver (a GitHub runner) has no other `libcuda`.
+- Windows: cuDNN 9.24.0 for CUDA 13, as on Linux (before, 9.23.2 for CUDA 12); the packages of MinGW, MSYS2, Strawberry
+  Perl and Git are ignored (`CMAKE_IGNORE_PREFIX_PATH`), and no assembler is looked for (`CMAKE_ASM_COMPILER`).
+- `FindCUDA` is installed with OpenCV's CMake package, which uses it: a consumer needs no copy of its own (CMake has
+  none since policy CMP0146).
+
 ## v5.1.0-cpu.5 and v5.1.0-cuda.2
 
 - No source change: the same trees as `v5.1.0-cpu.4` and `v5.1.0-cuda.1`, built by csopencvcpu and csopencvcuda on

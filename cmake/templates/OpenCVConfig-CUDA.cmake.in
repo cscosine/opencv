@@ -10,7 +10,16 @@ set(OpenCV_CUDNN_VERSION    "@CUDNN_VERSION@")
 set(OpenCV_USE_CUDNN        "@HAVE_CUDNN@")
 
 if(NOT CUDA_FOUND)
+  # FindCUDA is installed with OpenCV: CMake has none since policy CMP0146. The toolkit OpenCV was built with, when it is
+  # on this machine and the project says no other.
+  if(NOT CUDA_TOOLKIT_ROOT_DIR AND EXISTS "@CUDA_TOOLKIT_ROOT_DIR@")
+    set(CUDA_TOOLKIT_ROOT_DIR "@CUDA_TOOLKIT_ROOT_DIR@" CACHE PATH "Toolkit location.")
+  endif()
+  set(OpenCV_CMAKE_MODULE_PATH "${CMAKE_MODULE_PATH}")
+  list(INSERT CMAKE_MODULE_PATH 0 "${CMAKE_CURRENT_LIST_DIR}/modules")
   find_host_package(CUDA ${OpenCV_CUDA_VERSION} EXACT REQUIRED)
+  set(CMAKE_MODULE_PATH "${OpenCV_CMAKE_MODULE_PATH}")
+  unset(OpenCV_CMAKE_MODULE_PATH)
 else()
   if(NOT CUDA_VERSION_STRING VERSION_EQUAL OpenCV_CUDA_VERSION)
     message(FATAL_ERROR "OpenCV static library was compiled with CUDA ${OpenCV_CUDA_VERSION} support. Please, use the same version or rebuild OpenCV with CUDA ${CUDA_VERSION_STRING}")

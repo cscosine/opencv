@@ -120,6 +120,11 @@ function(ocv_gen_config TMP_DIR NESTED_PATH ROOT_NAME)
       "${TMP_DIR}/OpenCVConfig-version.cmake"
       "${__tmp_nested}/OpenCVConfig.cmake"
       DESTINATION "${__install_nested}" COMPONENT dev)
+  if(HAVE_CUDA AND NOT ENABLE_CUDA_FIRST_CLASS_LANGUAGE)
+    # for OpenCVConfig.cmake: CMake has no FindCUDA since policy CMP0146
+    install(FILES "${OpenCV_SOURCE_DIR}/cmake/FindCUDA.cmake" DESTINATION "${__install_nested}/modules" COMPONENT dev)
+    install(DIRECTORY "${OpenCV_SOURCE_DIR}/cmake/FindCUDA" DESTINATION "${__install_nested}/modules" COMPONENT dev)
+  endif()
 
   if(ROOT_NAME)
     # Root config file

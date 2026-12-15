@@ -12,8 +12,8 @@
             "displayName": "csCMake Project Setup",
             "hidden": true,
             "environment": {
-                "CSCMAKE_WORKSPACE_ROOT": "${sourceParentDir}",
-                "CSCMAKE_ROOT": "$env{CSCMAKE_WORKSPACE_ROOT}/csCMake",
+                "CSCMAKE_WORKSPACE_ROOT": "${sourceParentDir}/..",
+                "CSCMAKE_ROOT": "${sourceParentDir}/csCMake",
                 "CSCMAKE_BUILD_SUB_DIR": "$env{CSCMAKE_CSV1_SUB_DIR}"
             },
             "cacheVariables": {
@@ -42,25 +42,31 @@
             "name": "cscmake-project-setup-linux",
             "hidden": true,
             "cacheVariables": {
-                "CUDA_CUDA_LIBRARY": "/usr/local/cuda/lib64/stubs/libcuda.so",
+                "CUDA_TOOLKIT_ROOT_DIR": "/usr/local/cuda-13.3",
+                "OPENCV_CUDA_FORCE_BUILTIN_CMAKE_MODULE": "ON",
+                "CUDA_CUDA_LIBRARY": "/usr/local/cuda-13.3/lib64/stubs/libcuda.so",
                 "CUDA_ARCH_BIN": "75;86;87;89",
                 "CUDA_ARCH_PTX": "",
-                "$comment": "75 Turing (RTX 20-series, Quadro RTX), 86 Ampere desktop (RTX 3060/3070/3080/3090), 87 Jetson Orin Nano, 89 RTX 40-series, RTX 5000 Ada - CUDA_CUDA_LIBRARY points to a stub library for compilation reason only"
+                "$comment": "75 Turing (RTX 20-series, Quadro RTX), 86 Ampere desktop (RTX 3060/3070/3080/3090), 87 Jetson Orin Nano, 89 RTX 40-series, RTX 5000 Ada - CUDA_CUDA_LIBRARY points to a stub library for compilation reason only - OPENCV_CUDA_FORCE_BUILTIN_CMAKE_MODULE: OpenCV's FindCUDA and not CMake's, which forgets CUDA_CUDA_LIBRARY when CUDA_TOOLKIT_ROOT_DIR is given"
             }
         },
         {
             "name": "cscmake-project-setup-windows",
+            "$comment": "CMake looks for packages beside every folder of the PATH: not in these, their libraries are MinGW's (a GitHub runner has them all, Git's bash puts its own first). No assembler: x64 needs none, and OpenCV's check, a project apart without these values, would take MinGW's, which makes CMake link by -l<library>, unknown to MSVC",
             "hidden": true,
             "cacheVariables": {
+                "CMAKE_ASM_COMPILER": "NOTFOUND",
+                "CMAKE_IGNORE_PREFIX_PATH": "C:/mingw64;C:/msys64;C:/msys64/mingw64;C:/msys64/usr;C:/Strawberry;C:/Strawberry/c;C:/Strawberry/perl;C:/Strawberry/perl/site;C:/Program Files/Git;C:/Program Files/Git/mingw64;C:/Program Files/Git/usr",
                 "CUDA_CUDA_LIBRARY": "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.3/lib/x64/cuda.lib",
                 "CUDA_TOOLKIT_ROOT_DIR": "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.3",
+                "OPENCV_CUDA_FORCE_BUILTIN_CMAKE_MODULE": "ON",
                 "CUDA_ARCH_BIN": "75;86;87",
                 "CUDA_ARCH_PTX": "",
-                "CUDNN_ROOT": "C:/Program Files/NVIDIA/CUDNN/v9.23",
-                "CUDNN_INCLUDE_DIR": "C:/Program Files/NVIDIA/CUDNN/v9.23/include/12.9",
-                "CUDNN_LIBRARY": "C:/Program Files/NVIDIA/CUDNN/v9.23/lib/12.9/x64/cudnn.lib",
+                "CUDNN_ROOT": "C:/Program Files/NVIDIA/CUDNN/v9.24.0-cuda13",
+                "CUDNN_INCLUDE_DIR": "C:/Program Files/NVIDIA/CUDNN/v9.24.0-cuda13/include",
+                "CUDNN_LIBRARY": "C:/Program Files/NVIDIA/CUDNN/v9.24.0-cuda13/lib/x64/cudnn.lib",
                 "OPENCV_ALLOCATOR_STATS_COUNTER_TYPE": "int64_t",
-                "CMAKE_PREFIX_PATH": "$env{CSCMAKE_WORKSPACE_ROOT}/install/$env{CSCMAKE_CSV1_SUB_DIR};$env{CSCMAKE_WORKSPACE_ROOT}/libs/$env{CSCMAKE_CSV1_SUB_DIR};C:/Program Files/NVIDIA/CUDNN/v9.23/",
+                "CMAKE_PREFIX_PATH": "$env{CSCMAKE_WORKSPACE_ROOT}/install/$env{CSCMAKE_CSV1_SUB_DIR};$env{CSCMAKE_WORKSPACE_ROOT}/libs/$env{CSCMAKE_CSV1_SUB_DIR};C:/Program Files/NVIDIA/CUDNN/v9.24.0-cuda13",
                 "$comment": "75 Turing (RTX 20-series, Quadro RTX), 86 Ampere desktop (RTX 3060/3070/3080/3090), 89 RTX 40-series, RTX 5000 Ada - CMAKE_PREFIX_PATH: the workspace folders of cscmake-common-project-setup, then cuDNN"
             }
         },
