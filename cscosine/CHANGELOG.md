@@ -1,5 +1,12 @@
 # Changelog of the cscosine fork of OpenCV
 
+## v5.1.0-cpu.7
+
+- CPU setup: csCMake's `src` layout (`<workspace>/src/opencv`, csCMake and opencv_contrib beside it), for csopencvcpu on
+  csorchestrator 1.0.
+- Windows: the packages of MinGW, MSYS2, Strawberry Perl and Git are ignored (`CMAKE_IGNORE_PREFIX_PATH`): no `PATH` to
+  clean before the configure.
+
 ## v5.1.0-cpu.5 and v5.1.0-cuda.2
 
 - No source change: the same trees as `v5.1.0-cpu.4` and `v5.1.0-cuda.1`, built by csopencvcpu and csopencvcuda on

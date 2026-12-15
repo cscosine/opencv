@@ -12,8 +12,8 @@
             "displayName": "csCMake Project Setup",
             "hidden": true,
             "environment": {
-                "CSCMAKE_WORKSPACE_ROOT": "${sourceParentDir}",
-                "CSCMAKE_ROOT": "$env{CSCMAKE_WORKSPACE_ROOT}/csCMake",
+                "CSCMAKE_WORKSPACE_ROOT": "${sourceParentDir}/..",
+                "CSCMAKE_ROOT": "${sourceParentDir}/csCMake",
                 "CSCMAKE_BUILD_SUB_DIR": "$env{CSCMAKE_CSV1_SUB_DIR}"
             },
             "cacheVariables": {
@@ -44,7 +44,11 @@
         },
         {
             "name": "cscmake-project-setup-windows",
-            "hidden": true
+            "$comment": "CMake looks for packages beside every folder of the PATH: not in these, their libraries are MinGW's (a GitHub runner has them all, Git's bash puts its own first)",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_IGNORE_PREFIX_PATH": "C:/mingw64;C:/msys64;C:/msys64/mingw64;C:/msys64/usr;C:/Strawberry;C:/Strawberry/c;C:/Strawberry/perl;C:/Strawberry/perl/site;C:/Program Files/Git;C:/Program Files/Git/mingw64;C:/Program Files/Git/usr"
+            }
         },
         {
             "name": "cscmake-project-setup-macos",
