@@ -44,9 +44,10 @@
         },
         {
             "name": "cscmake-project-setup-windows",
-            "$comment": "CMake looks for packages beside every folder of the PATH: not in these, their libraries are MinGW's (a GitHub runner has them all, Git's bash puts its own first)",
+            "$comment": "CMake looks for packages beside every folder of the PATH: not in these, their libraries are MinGW's (a GitHub runner has them all, Git's bash puts its own first). No assembler: x64 needs none, and OpenCV's check, a project apart without these values, would take MinGW's, which makes CMake link by -l<library>, unknown to MSVC",
             "hidden": true,
             "cacheVariables": {
+                "CMAKE_ASM_COMPILER": "NOTFOUND",
                 "CMAKE_IGNORE_PREFIX_PATH": "C:/mingw64;C:/msys64;C:/msys64/mingw64;C:/msys64/usr;C:/Strawberry;C:/Strawberry/c;C:/Strawberry/perl;C:/Strawberry/perl/site;C:/Program Files/Git;C:/Program Files/Git/mingw64;C:/Program Files/Git/usr"
             }
         },

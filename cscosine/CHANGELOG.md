@@ -4,8 +4,8 @@
 
 - CPU setup: csCMake's `src` layout (`<workspace>/src/opencv`, csCMake and opencv_contrib beside it), for csopencvcpu on
   csorchestrator 1.0.
-- Windows: the packages of MinGW, MSYS2, Strawberry Perl and Git are ignored (`CMAKE_IGNORE_PREFIX_PATH`): no `PATH` to
-  clean before the configure.
+- Windows: the packages of MinGW, MSYS2, Strawberry Perl and Git are ignored (`CMAKE_IGNORE_PREFIX_PATH`), and no
+  assembler is looked for (`CMAKE_ASM_COMPILER`: it would be MinGW's): no `PATH` to clean before the configure.
 
 ## v5.1.0-cpu.5 and v5.1.0-cuda.2
 
