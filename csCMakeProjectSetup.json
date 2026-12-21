@@ -1,0 +1,63 @@
+{
+    "version": 10,
+    "include": [
+        "${sourceParentDir}/csCMake/presets/csCMakeProjectSetup-common.json"
+    ],
+    "configurePresets": [
+        {
+            "name": "cscmake-project-setup",
+            "inherits": [
+                "cscmake-common-project-setup"
+            ],
+            "displayName": "csCMake Project Setup",
+            "hidden": true,
+            "environment": {
+                "CSCMAKE_WORKSPACE_ROOT": "${sourceParentDir}/..",
+                "CSCMAKE_ROOT": "${sourceParentDir}/csCMake",
+                "CSCMAKE_BUILD_SUB_DIR": "$env{CSCMAKE_CSV1_SUB_DIR}"
+            },
+            "cacheVariables": {
+                "OPENCV_EXTRA_MODULES_PATH": "${sourceDir}/../opencv_contrib/modules",
+                "BUILD_JAVA": "OFF",
+                "BUILD_TESTS": "OFF",
+                "BUILD_PERF_TESTS": "OFF",
+                "BUILD_EXAMPLES": "OFF",
+                "BUILD_SHARED_LIBS": "ON",
+                "BUILD_opencv_apps": "OFF",
+                "BUILD_opencv_python3": "OFF",
+                "OPENCV_GENERATE_PKGCONFIG": "OFF",
+                "WITH_CUDA": "OFF",
+                "WITH_CUDNN": "OFF",
+                "OPENCV_DNN_CUDA": "OFF",
+                "WITH_CUBLAS": "OFF",
+                "WITH_TBB": "ON",
+                "OPENCV_ENABLE_NONFREE": "OFF",
+                "CMAKE_INSTALL_RPATH": "$ORIGIN",
+                "CMAKE_INSTALL_RPATH_USE_LINK_PATH": "OFF",
+                "CMAKE_BUILD_RPATH_USE_ORIGIN": "ON",
+                "CMAKE_SKIP_BUILD_RPATH": "ON"
+            }
+        },
+        {
+            "name": "cscmake-project-setup-linux",
+            "hidden": true
+        },
+        {
+            "name": "cscmake-project-setup-windows",
+            "$comment": "CMake looks for packages beside every folder of the PATH: not in these, their libraries are MinGW's (a GitHub runner has them all, Git's bash puts its own first). No assembler: x64 needs none, and OpenCV's check, a project apart without these values, would take MinGW's, which makes CMake link by -l<library>, unknown to MSVC",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_ASM_COMPILER": "NOTFOUND",
+                "CMAKE_IGNORE_PREFIX_PATH": "C:/mingw64;C:/msys64;C:/msys64/mingw64;C:/msys64/usr;C:/Strawberry;C:/Strawberry/c;C:/Strawberry/perl;C:/Strawberry/perl/site;C:/Program Files/Git;C:/Program Files/Git/mingw64;C:/Program Files/Git/usr"
+            }
+        },
+        {
+            "name": "cscmake-project-setup-macos",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_OSX_DEPLOYMENT_TARGET": "13.3",
+                "CMAKE_PROJECT_INCLUDE": "modules/scripts/csRecordMacosDeploymentTarget"
+            }
+        }
+    ]
+}
