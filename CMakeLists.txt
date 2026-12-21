@@ -77,11 +77,30 @@ endif()
 
 project(OpenCV CXX C)
 
+# csCMakeProjectSetup.json sets the install RPATH to $ORIGIN (the folder of the library): its macOS
+# equivalent is @loader_path, so that the installed libraries find each other (@rpath/libopencv_*.dylib)
+if(APPLE AND CMAKE_INSTALL_RPATH STREQUAL "$ORIGIN")
+  set(CMAKE_INSTALL_RPATH "@loader_path" CACHE STRING "install RPATH (macOS: @loader_path)" FORCE)
+endif()
+
+# macOS: no package manager dependency, the libraries are self-contained. The contrib freetype module would link the
+# freetype and harfbuzz of Homebrew when they happen to be installed (GitHub runners: /opt/homebrew/opt/...), a path
+# the consumers do not have: off by default
+if(APPLE AND NOT DEFINED BUILD_opencv_freetype)
+  set(BUILD_opencv_freetype OFF CACHE BOOL "macOS: freetype and harfbuzz would come from Homebrew")
+endif()
+
 if(OPENCV_WORKAROUND_CMAKE_20989)
   set(CMAKE_SYSTEM_PROCESSOR ${CMAKE_SYSTEM_PROCESSOR_BACKUP})
 endif()
 
 include(CheckLanguage)
+# cscosine: assemble with the build's C compiler. check_language(ASM) probes in a separate project and, with
+# CMake < 4, takes the default `cc` (GCC in a clang build), which then gets the build's clang-only flags
+# (-Wcast-function-type-strict) on the MLAS .S kernels. Not on MSVC, whose ASM handling is unchanged.
+if(NOT CMAKE_ASM_COMPILER AND NOT MSVC AND CMAKE_C_COMPILER)
+  set(CMAKE_ASM_COMPILER "${CMAKE_C_COMPILER}")
+endif()
 check_language(ASM)
 if(CMAKE_ASM_COMPILER)
   enable_language(ASM)
