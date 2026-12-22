@@ -42,6 +42,8 @@ distributions keep the OpenCV version as theirs; their release tags follow the f
 | Windows: MSVC and clang-cl (libwebp AVX2 flag, MLAS) | clang-cl needs `-mavx2`; MLAS's GNU-syntax assembler is not supported by MSVC drivers; `<cstring>` (opencv/opencv#29885) |
 | macOS: install RPATH `@loader_path`, contrib freetype off | The installed libraries find each other; no dependency on Homebrew's freetype / harfbuzz |
 | ASM: assemble with the build's C compiler (root `CMakeLists.txt`) | With CMake < 4, `check_language(ASM)` picks GCC's `cc` in a clang build, which fails on clang-only flags on the MLAS kernels (Linux clang, 5.1.0) |
+| Windows: Media Foundation as a videoio plugin, no Orbbec cameras (root `CMakeLists.txt`) | `opencv_videoio` does not link Media Foundation, which Windows Server Core and the N editions do not have: a program using it starts there, and reads videos through FFmpeg (except on Server Core, which lacks the Video for Windows FFmpeg needs: Motion JPEG only); Orbbec cameras (obsensor) would link it back |
+| `OpenCV_VIDEOIO_PLUGINS` in `OpenCVConfig.cmake`: the videoio plugins (Windows: FFmpeg, Media Foundation) as imported module libraries | OpenCV loads them at run time, nothing links them: a deployment ships them by name (`cs_deployment(<name> PLUGINS ${OpenCV_VIDEOIO_PLUGINS} DESTINATION bin)`) |
 
 ## Syncing with a new upstream release
 

@@ -120,6 +120,46 @@ if(NOT TARGET opencv_core)
   include(${CMAKE_CURRENT_LIST_DIR}/OpenCVModules${OpenCV_MODULES_SUFFIX}.cmake)
 endif()
 
+# cscosine: the videoio plugins of this package, the backends OpenCV loads at run time from the folder of
+# opencv_videoio (Windows: the prebuilt FFmpeg, Media Foundation), as imported module libraries
+# opencv_videoio_plugin_<backend>, listed in OpenCV_VIDEOIO_PLUGINS. Nothing links them: a deployment ships them by
+# name, next to opencv_videoio (csCMake: cs_deployment(<name> PLUGINS ${OpenCV_VIDEOIO_PLUGINS} DESTINATION bin)).
+# Empty where every backend is built in (Linux, macOS).
+set(OpenCV_VIDEOIO_PLUGINS "")
+if(WIN32 AND TARGET opencv_videoio)
+  get_target_property(__cs_videoio opencv_videoio IMPORTED_LOCATION_RELEASE)
+  if(__cs_videoio)
+    get_filename_component(__cs_bin "${__cs_videoio}" DIRECTORY)
+    # Release: opencv_videoio_<backend><version>_64.dll; Debug, when there is one: the same name ending with d
+    file(GLOB __cs_plugins "${__cs_bin}/opencv_videoio_*.dll")
+    foreach(__cs_plugin ${__cs_plugins})
+      get_filename_component(__cs_name "${__cs_plugin}" NAME_WE)
+      if(__cs_name MATCHES "^opencv_videoio_([a-z]+)[0-9]+(_64)?$")
+        set(__cs_target "opencv_videoio_plugin_${CMAKE_MATCH_1}")
+        if(NOT TARGET ${__cs_target})
+          add_library(${__cs_target} MODULE IMPORTED)
+          set_target_properties(${__cs_target} PROPERTIES
+            IMPORTED_CONFIGURATIONS "RELEASE"
+            IMPORTED_LOCATION "${__cs_plugin}"
+            IMPORTED_LOCATION_RELEASE "${__cs_plugin}"
+          )
+          if(EXISTS "${__cs_bin}/${__cs_name}d.dll")
+            set_property(TARGET ${__cs_target} APPEND PROPERTY IMPORTED_CONFIGURATIONS "DEBUG")
+            set_target_properties(${__cs_target} PROPERTIES IMPORTED_LOCATION_DEBUG "${__cs_bin}/${__cs_name}d.dll")
+          endif()
+        endif()
+        list(APPEND OpenCV_VIDEOIO_PLUGINS ${__cs_target})
+      endif()
+    endforeach()
+  endif()
+  unset(__cs_videoio)
+  unset(__cs_bin)
+  unset(__cs_plugins)
+  unset(__cs_plugin)
+  unset(__cs_name)
+  unset(__cs_target)
+endif()
+
 foreach(__component ${OpenCV_LIB_COMPONENTS})
   if(TARGET ${__component})
     set_target_properties(
